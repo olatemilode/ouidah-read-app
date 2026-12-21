@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import GymClass, Member
+from .models import Book, Member, Loan
 
 admin.site.register(Book)
 admin.site.register(Member)
