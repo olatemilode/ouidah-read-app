@@ -1,6 +1,6 @@
 from django.db import models
 
-class Boook(models.Model):
+class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=200)
     available = models.BooleanField(default=True)
@@ -17,7 +17,7 @@ class Member(models.Model):
 
 class Loan(models.Model):
     member = models.ForeignKey(Member, on_delete=models.CASCADE)
-    book = models.ForeignKey(GymClass, on_delete=models.CASCADE)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE)
     borrowed_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
