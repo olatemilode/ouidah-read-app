@@ -1,0 +1,207 @@
+.app-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+  text-align: left;
+}
+
+.app-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.app-header h1 {
+  margin: 4px 0 0;
+}
+
+.eyebrow {
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.login-form {
+  display: grid;
+  grid-template-columns: 140px 140px auto;
+  gap: 8px;
+}
+
+.login-form input,
+.login-form button,
+.book-action button {
+  min-height: 42px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.login-form input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  padding: 0 12px;
+  color: #111827;
+}
+
+.login-form button,
+.book-action button {
+  border: 0;
+  background: #1d4ed8;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 16px;
+}
+
+.login-form button:hover,
+.book-action button:hover {
+  background: #1e40af;
+}
+
+.account {
+  color: #64748b;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+
+.notice {
+  margin: 20px 0 0;
+  border-left: 4px solid #2563eb;
+  background: #eff6ff;
+  color: #1e3a8a;
+  padding: 12px 14px;
+  border-radius: 6px;
+}
+
+.loans-panel {
+  margin-top: 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff;
+}
+
+.loans-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.loans-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.loans-list span {
+  color: #64748b;
+}
+
+.catalogue {
+  margin-top: 32px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.book-card {
+  display: flex;
+  min-height: 150px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.book-details h2 {
+  margin: 0 0 6px;
+  color: #111827;
+}
+
+.book-details p {
+  color: #64748b;
+}
+
+.book-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.status {
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 9px;
+}
+
+.status.available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status.on-loan {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.empty-state,
+.status-page {
+  color: #64748b;
+}
+
+.status-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.error-page {
+  color: #b91c1c;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100% - 24px, 1120px);
+    padding-top: 24px;
+  }
+
+  .app-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .login-form {
+    grid-template-columns: 1fr;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-card {
+    align-items: flex-end;
+  }
+}
