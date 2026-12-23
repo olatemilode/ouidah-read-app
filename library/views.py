@@ -11,7 +11,7 @@ def book_list(request):
 @csrf_exempt
 def borrow_book(request):
     if request.method !="POST":
-        return JsonResponse({"message":"Method not allowed"}, status 405)
+        return JsonResponse({"message":"Method not allowed"}, status=405)
 
     data = json.loads(request.body)
 
