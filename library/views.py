@@ -20,7 +20,7 @@ def borrow_book(request):
         book_id = Book.objects.get(id=data["book_id"])
     except (Member.DoesNotExist, Book.DoesNotExist):
         return JsonResponse({"message":"Member or Book not found"}, status=404)
-    if not book.available:
+    if not Book.available:
         return JsonResponse({"message":"This book is already on loan"}, status=400)
 
 
