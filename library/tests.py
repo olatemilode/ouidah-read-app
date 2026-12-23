@@ -1,3 +1,4 @@
+import json
 from django.contrib.auth.models import User
 from django.test import TestCase
 
@@ -15,9 +16,10 @@ class LoanTests(TestCase):
         response = self.client.post(
             "/api/loan/",
             data=json.dumps(
-                {"member_id": self.member.id, "book_id": self.book.id}
+                {"mem_id": self.member.id, "book_id": self.book.id}
             ),
             content_type="application/json",
         )
+    
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.json()["error"], "This book is already on loan")
