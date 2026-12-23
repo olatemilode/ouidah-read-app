@@ -15,19 +15,19 @@ def borrow_book(request):
 
     data = json.loads(request.body)
 
-   try:
+    try:
         member = Member.objects.get(id=data["member_id"]).first()
-        book = Book.objects.get(id=data["book_id"])first()
+        book = Book.objects.get(id=data["book_id"]).first()
     except (Member.DoesNotExist, Book.DoesNotExist):
-        return JsonResponse({"message":"Member or Book not found"}, status 404)
+        return JsonResponse({"message":"Member or Book not found"}, status=404)
     if not book.available:
-        return JsonResponse({"message":"This book is already on loan"}, status 400)
+        return JsonResponse({"message":"This book is already on loan"}, status=400)
 
 
     Loan.objects.create(member=member, book=book)
     book.available= False
     book.save()
-        return JsonResponse({"message":"Borrowed"}, status=201)
+    return JsonResponse({"message":"Borrowed"}, status=201)
 
 @csrf_exempt
 def login_view(request):
@@ -40,9 +40,9 @@ def login_view(request):
     if user is None:
         return JsonResponse({"error": "Wrong username or password"}, status=401)
     login(request, user)
-        return JsonResponse({"message": "Logged in", "username": user.username, "is_staff": user.is_staff})
+    return JsonResponse({"message": "Logged in", "username": user.username, "is_staff": user.is_staff})
 
-         return JsonResponse({"message": "Borrowed", "available": book.available}, status=201)
+    return JsonResponse({"message": "Borrowed", "available": book.available}, status=201)
 
     if not request.user.is_authenticated:
         return JsonResponse({"error": "Please log in first"}, status=401)
@@ -51,11 +51,13 @@ def login_view(request):
 
     try:
         member = Member.objects.get(email=request.user.email)
-        book = book.objects.get(id=data["book_id"])
+        book = Book.objects.get(id=data["book_id"])
+    except (Member.DoesNotExist, Book.DoesNotExist):
+        return JsonResponse({"error": "Member or Book not found"}, status=404)
 
-def loan-member_list(request):
+def loan_member_list(request):
     if not request.user.is_staff:
         return JsonResponse({"error": "Staff only"}, status=403)
 
-    loan-member-list = list(loan.objects.values("id", "member__name", "gym_class__name"))
-        return JsonResponse({"loans": loans})
+    loan_member_list = list(Loan.objects.values("id", "member__name", "book__title"))
+    return JsonResponse({"loans": loan_member_list})
