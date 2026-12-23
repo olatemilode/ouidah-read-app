@@ -16,8 +16,8 @@ def borrow_book(request):
     data = json.loads(request.body)
 
     try:
-        member = Member.objects.get(id=data["member_id"]).first()
-        book = Book.objects.get(id=data["book_id"]).first()
+        member_id = Member.objects.get(id=data["member_id"])
+        book_id = Book.objects.get(id=data["book_id"])
     except (Member.DoesNotExist, Book.DoesNotExist):
         return JsonResponse({"message":"Member or Book not found"}, status=404)
     if not book.available:
